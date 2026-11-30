@@ -21,12 +21,15 @@ Implementation:
 |---|---|---|
 | `set_service_sla` | not destructive, idempotent | Responsible for each service, by its app |
 
-The SLA of a service is its availability target, a percent between 0 and
-100. The collector stores it beside the availability it computes over 30
-days, and `get_service` gives both: a service under its target is below its
-SLA. Nothing else in the collector reads it: no alert, no report. The agents
-never send it, unlike the app, the environment or the comment of a service,
-which their configuration rewrites: the value set stays.
+The SLA of a service is its availability target, a percent between 0 and 100.
+The collector stores it beside the availability it computes over 30 days, and
+`get_service` gives both: a service under its target is below its SLA. The
+collector raises the alert `service availability below SLA` on such a
+service, severity 3 in `PRD` and 2 otherwise, at each computation of the
+availability, every 10 minutes, and removes it once the service is back at or
+above its target. The agents never send it, unlike the app, the environment
+or the comment of a service, which their configuration rewrites: the value
+set stays.
 
 The tool is not destructive, so the agent asks no confirmation: the value
 replaces the one the services had, which another call sets again. A
