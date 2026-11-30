@@ -18,7 +18,7 @@ stability: experimental
 
 This document describes the tools that read and write the resources and the
 skills of the AI assistant, which the collector stores and the MCP servers
-serve to the agent (see [the collector API](../collector-ai-content.md)):
+serve to the agent (see [resources and skills](../configuration.md#resources-and-skills)):
 
 - a resource is a reference text, such as a procedure, a glossary or the
   conventions of a site, which the assistant reads when its description tells

@@ -287,6 +287,19 @@ and `skills/get` reads the collector, as the caller, the routes
 nothing. On HTTPS, these reads take the exchanged token, as the tool calls
 do; without exchange configuration they fail. A resource is
 `oc3://resources/<name>`, the SKILL.md of a skill `skill://<name>/SKILL.md`;
-a 404 of the collector is an MCP "resource not found". A `resources/read` of
-another URI goes to the server, which serves none. See
-[the collector API](collector-ai-content.md).
+a 404 of the collector is an MCP "resource not found", any other failure an
+MCP error that names no URL and no credential. A `resources/read` of another
+URI goes to the server, which serves none.
+
+- `resources/list` gives the resources the collector lists, without their
+  body: `uri`, `name`, `title`, `description`, `mimeType` and `size`. The
+  `SKILL.md` of the skills are not listed there: `skills/list` names them,
+  with their frontmatter, and `skills/get` gives their manifest, with the
+  `digest` and the `size` of the collector.
+- `resources/read` gives the body the collector stores, its `mime_type` as
+  `mimeType`, `text/markdown` or `text/plain`, any other type read as
+  `text/markdown`; a `SKILL.md` is `text/markdown`.
+
+The objects, their rules, the routes and who may write them are those of the
+collector: see its API, `server/api.yaml` of opensvc/oc3, which
+[`contract/`](../contract/README.md) follows.
