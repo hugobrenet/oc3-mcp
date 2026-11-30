@@ -58,7 +58,7 @@ shared with `om3-mcp`.
 - `internal/content`: the MCP resources and the Agent Skills of the AI
   assistant, stored by the collector and read from it as the caller at each
   request (`/ai/resources`, `/ai/skills`, backend oc3); the MCP embeds none
-  and keeps none. See [the collector API](docs/collector-ai-content.md).
+  and keeps none. See [resources and skills](docs/configuration.md#resources-and-skills).
 - `internal/tools`: MCP declarations, schemas, annotations and registrar.
   Handlers stay thin: typed input, one core use case, typed output.
 
